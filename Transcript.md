@@ -20,9 +20,9 @@ So to animate the updates to our constraints, we might be tempted to just put th
 
 ### Auto layout cycle
 
-We can see that there are still no animations happening, and the blocks move just like they did before. The updates to the constraints no different. This can seem confusing at first, but if we take a look at what auto layout is actually doing here, this will start to make more sense.
+We can see that there are still no animations happening, and the blocks move just like they did before. The updates to the constraints are no different. This can seem confusing at first, but if we take a look at what auto layout is actually doing here, this will start to make more sense.
 
-When we update a constraint, we are not actually making any changes to the views themselves. Constraints just represent mathmatical expression that the auto layout engine uses to position views on the screen. When we update a constraint, we are simply updating a mathmatical expression, not an actual view. Auto Layout then waits to update the views at later time. Instead of immediately updating the affected views
+When we update a constraint, we are not actually making any changes to the views themselves. Behind the scenes, constraints just represent mathmatical expression that the auto layout engine uses to position views on the screen. When we update a constraint, we are simply updating a mathmatical expression, not an actual view. Auto Layout then waits to update the views at later time. Instead of immediately updating the affected views
 
 There are two main steps that happen when we update a constraint. First we make the changes to the constraint which updates the underlying mathematical expression. Any views that the constraint effects get notified of the these changes and Auto Layout schedules a layout pass to happen in the near future. 
 
@@ -32,7 +32,7 @@ Updating our constraints doesn't directly effect any views and performing the up
 
 Then how do we get auto layout to animate when its repositioning tthe views? 
 
-Well luckily for us, we don't have to wait for the defered layout pass to happen to reposition the views. There is a way to for us to force the views to be repositioned. All we have to do is call the `layoutIfneeded` method on the superview of the views that we are trying to update. 
+Well luckily for us, we don't have to wait for the defered layout pass to happen to reposition the views. There is a way to for us to force the views to be repositioned imidiatly. All we have to do is call the `layoutIfneeded` method on the superview of the views that we are trying to update. 
 In our case, this is the view controller's main view
 
 This method does exactly what it says, it lays out any subviews that need to be updated and leaves any uneffected views alone. So instead of waiting for a defered layout pass to happen in the near future, it repositions the views now. 
@@ -45,7 +45,9 @@ So we'll add a new animate with duration method and put the layout if needed met
 
 First we update our constraints, then force the views to animate to their new positions by calling `self.view.alyoutIfNeeded()` inside the animation block.
 
-Now let's run the app
+Now let's run the app.
+
+
 We can see that our constraint changes are animated.
 
 Much nicer!
