@@ -20,13 +20,24 @@ So to animate the updates to our constraints, we might be tempted to just put th
 
 ### Auto layout cycle
 
-We can see that there are still no animations happening, and the blocks move just like they did before. The updates to the constraints are no different. This can seem confusing at first, but if we take a look at what auto layout is actually doing here, this will start to make more sense.
+We can see that there are still no animations happening, and the blocks move just like they did before. The updates to the constraints are no different. This can seem confusing at first, but if we take a look at how auto layout works, this will start to make more sense.
 
-When we update a constraint, we are not actually making any changes to the views themselves. Behind the scenes, constraints just represent mathmatical expression that the auto layout engine uses to position views on the screen. When we update a constraint, we are simply updating a mathmatical expression, not an actual view. Auto Layout then waits to update the views at later time. Instead of immediately updating the affected views
+> Start Slides
 
-There are two main steps that happen when we update a constraint. First we make the changes to the constraint which updates the underlying mathematical expression. Any views that the constraint effects get notified of the these changes and Auto Layout schedules a layout pass to happen in the near future. 
+When we update a constraint we are not updating the views directly. Behind the scenes, constraints just represent mathematical expression that the auto layout engine uses to position views on the screen. When we update a constraint, we are updating the mathematical expression, not the actual view. 
 
-This defered layout pass is the second step, it is responsible for takeing the layout expression and calculating the new positions of all the views effected by the constraint updates. It then has to repositions those views on the screen.
+Later, auto layout will use these mathematical formulas to reposition the views. But they are not be updated right away.
+
+There are two main steps that happen when we update a constraint. First we make the changes to the constraint which updates the underlying mathematical expression, but does not reposition the views. 
+
+Any views that the constraint effects get notified of the these changes to the constraints, and Auto Layout schedules a layout pass. 
+
+The layout pass is the second step. It is responsible for taking all the layout expressions and calculating the new positions of all the views effected by the constraint updates. It then repositions those views on the screen.
+
+The layout pass gets scheduled to happen in the near future, after the constraints are updated, so is sometimes referred to as the deferred layout pass.
+
+
+> End slides
 
 Updating our constraints doesn't directly effect any views and performing the updates in an animation block will just try to animate our changes to the mathmatical expression. Which as we've seen, doesn't make any difference to the view. So i'll remove the animation blocks we had before.
 
